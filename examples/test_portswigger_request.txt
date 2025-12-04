@@ -1,0 +1,47 @@
+GET /download-transcript/2.txt HTTP/2
+Host: 0aab00c7041ae54e801fb2c200020009.web-security-academy.net
+Cookie: session=BTRhHyOq5eFRSlDBHopJE9yJcYCgIQpx
+Sec-Ch-Ua-Platform: "macOS"
+Accept-Language: en-US,en;q=0.9
+Sec-Ch-Ua: "Not_A Brand";v="99", "Chromium";v="142"
+Sec-Ch-Ua-Mobile: ?0
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+Accept: */*
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: https://0aab00c7041ae54e801fb2c200020009.web-security-academy.net/chat
+Accept-Encoding: gzip, deflate, br
+Priority: u=1, i
+---
+HTTP/2 200 OK
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: attachment; filename="2.txt"
+X-Frame-Options: SAMEORIGIN
+Content-Length: 56
+
+CONNECTED: -- Now chatting with Hal Pline --<br/>You: hi
+===
+GET /download-transcript/3.txt HTTP/2
+Host: 0aab00c7041ae54e801fb2c200020009.web-security-academy.net
+Cookie: session=BTRhHyOq5eFRSlDBHopJE9yJcYCgIQpx
+Sec-Ch-Ua-Platform: "macOS"
+Accept-Language: en-US,en;q=0.9
+Sec-Ch-Ua: "Not_A Brand";v="99", "Chromium";v="142"
+Sec-Ch-Ua-Mobile: ?0
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+Accept: */*
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: https://0aab00c7041ae54e801fb2c200020009.web-security-academy.net/chat
+Accept-Encoding: gzip, deflate, br
+Priority: u=1, i
+---
+HTTP/2 200 OK
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: attachment; filename="3.txt"
+X-Frame-Options: SAMEORIGIN
+Content-Length: 165
+
+CONNECTED: -- Now chatting with Hal Pline --<br/>You: hi<br/>Hal Pline: I didn't catch that, have you been drinking again?<br/>Hal Pline: My ears hurt, stop talking.

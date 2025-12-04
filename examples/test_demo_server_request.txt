@@ -1,0 +1,87 @@
+POST /api/v1/auth/login HTTP/1.1
+Host: localhost:5000
+Content-Type: application/json
+Accept: application/json
+
+{"username": "alice", "password": "password123"}
+---
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "token": "token_user1_abc123",
+  "userId": "123",
+  "username": "alice"
+}
+===
+POST /api/v1/auth/login HTTP/1.1
+Host: localhost:5000
+Content-Type: application/json
+Accept: application/json
+
+{"username": "bob", "password": "password456"}
+---
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "token": "token_user2_xyz789",
+  "userId": "456",
+  "username": "bob"
+}
+===
+GET /api/v1/auth/info HTTP/1.1
+Host: localhost:5000
+Authorization: Bearer token_user1_abc123
+Accept: application/json
+---
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "userId": "123",
+  "username": "alice"
+}
+===
+GET /api/v1/orders HTTP/1.1
+Host: localhost:5000
+Authorization: Bearer token_user1_abc123
+Accept: application/json
+---
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+[
+  {"id": "order1", "userId": "123", "status": "pending"},
+  {"id": "order2", "userId": "123", "status": "completed"}
+]
+===
+GET /api/v1/orders/order1 HTTP/1.1
+Host: localhost:5000
+Authorization: Bearer token_user1_abc123
+Accept: application/json
+---
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "order1",
+  "userId": "123",
+  "status": "pending",
+  "items": ["item1", "item2"]
+}
+===
+GET /api/v1/orders/order1/secure HTTP/1.1
+Host: localhost:5000
+Authorization: Bearer token_user1_abc123
+Accept: application/json
+---
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "order1",
+  "userId": "123",
+  "status": "pending",
+  "items": ["item1", "item2"]
+}

@@ -1,0 +1,189 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "IDOR Demo API",
+    "version": "1.0.0",
+    "description": "Simple demo API with vulnerable and secure endpoints for IDOR testing"
+  },
+  "basePath": "/api/v1",
+  "schemes": ["http"],
+  "host": "localhost:5000",
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header",
+      "description": "Bearer token authentication"
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "operationId": "login",
+        "summary": "Login and get authentication token",
+        "description": "Authenticate with username and password to receive an access token",
+        "tags": ["Authentication"],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LoginRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Login successful",
+            "schema": {
+              "$ref": "#/definitions/LoginResponse"
+            }
+          },
+          "401": {
+            "description": "Invalid credentials"
+          }
+        }
+      }
+    },
+    "/orders": {
+      "get": {
+        "operationId": "getOrders",
+        "summary": "Get list of orders for current user",
+        "description": "Returns list of orders corresponding to the authenticated user's token",
+        "tags": ["Orders"],
+        "responses": {
+          "200": {
+            "description": "List of orders",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {"type": "string"},
+                  "userId": {"type": "string"},
+                  "items": {"type": "array"},
+                  "total": {"type": "number"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{orderId}": {
+      "get": {
+        "operationId": "getOrderDetail",
+        "summary": "Get order details by order ID (VULNERABLE)",
+        "description": "VULNERABLE ENDPOINT: Returns order details without checking if the order belongs to the authenticated user",
+        "tags": ["Orders"],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Order ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order details",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string"},
+                "userId": {"type": "string"},
+                "items": {"type": "array"},
+                "total": {"type": "number"},
+                "status": {"type": "string"},
+                "createdAt": {"type": "string"}
+              }
+            }
+          },
+          "404": {
+            "description": "Order not found"
+          }
+        }
+      }
+    },
+    "/orders/{orderId}/secure": {
+      "get": {
+        "operationId": "getOrderDetailSecure",
+        "summary": "Get order details by order ID (SECURE)",
+        "description": "SECURE ENDPOINT: Validates that the order belongs to the authenticated user before returning details",
+        "tags": ["Orders"],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Order ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order details",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string"},
+                "userId": {"type": "string"},
+                "items": {"type": "array"},
+                "total": {"type": "number"},
+                "status": {"type": "string"},
+                "createdAt": {"type": "string"}
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Order does not belong to authenticated user"
+          },
+          "404": {
+            "description": "Order not found"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "LoginRequest": {
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "description": "Username"
+        },
+        "password": {
+          "type": "string",
+          "description": "Password"
+        }
+      },
+      "required": ["username", "password"]
+    },
+    "LoginResponse": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "description": "Authentication token"
+        },
+        "user": {
+          "type": "object",
+          "properties": {
+            "id": {"type": "string"},
+            "username": {"type": "string"},
+            "name": {"type": "string"},
+            "email": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "input": {
+    "swagger": "demo/demo_swagger.json",
+    "swagger_url": null,
+    "http_request_file": null,
+    "http_request": null,
+    "load_test_cases": null
+  },
+  "base_url": "http://localhost:5000",
+  "authentication": {
+    "user1": {
+      "token": "token_user1_abc123",
+      "id": "123"
+    },
+    "user2": {
+      "token": "token_user2_xyz789",
+      "id": "456"
+    }
+  },
+  "output": {
+    "generate_only": false,
+    "output_file": "res/demo_test_cases.json",
+    "report_file": null,
+    "quiet": false
+  }
+}
+
